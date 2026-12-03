@@ -95,7 +95,8 @@
     <div class="footer-bottom">
       <div class="row align-items-center">
         <div class="col-md-6">
-          <p class="copyright">© 2025 BloodX. All rights reserved.</p>
+        <p class="copyright">© 2025 BloodX. All rights reserved. | Built by <a href="https://janakpokharel.com.np" target="_blank" rel="noopener noreferrer" class="text-danger">janakpokharel.com.np</a></p>
+          
         </div>
         <div class="col-md-6 text-md-right">
           <div class="footer-policy-links">
