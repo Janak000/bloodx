@@ -1,4 +1,4 @@
-<?php session_start(); if (!isset($_SESSION['user_id'])) { header('Location: login.php'); exit; } ?>
+<?php session_start(); require_once 'conn.php'; ?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -54,12 +54,23 @@
                         <option value="" selected disabled>Select Blood Type</option>
                         <?php
                           include 'conn.php';
-                          $sql= "select * from blood";
-                          $result=mysqli_query($conn,$sql) or die("query unsuccessful.");
-                          while($row=mysqli_fetch_assoc($result)){
+                          if ($conn) {
+                            $result = mysqli_query($conn, "SELECT * FROM blood");
+                            if ($result) {
+                              while ($row = mysqli_fetch_assoc($result)) {
                         ?>
                         <option value="<?php echo $row['blood_id'] ?>"><?php echo $row['blood_group'] ?></option>
-                        <?php } ?>
+                        <?php
+                              }
+                            }
+                          } else {
+                            foreach (['1' => 'A+', '2' => 'A-', '3' => 'B+', '4' => 'B-', '5' => 'AB+', '6' => 'AB-', '7' => 'O+', '8' => 'O-'] as $id => $group) {
+                        ?>
+                        <option value="<?php echo $id ?>"><?php echo $group ?></option>
+                        <?php
+                            }
+                          }
+                        ?>
                       </select>
                     </div>
                     <div class="form-group">
@@ -108,8 +119,13 @@
           <div class="row">
             <?php
               $bg = $_POST['blood'];
-              $conn = mysqli_connect("localhost", "root", "", "blood_donation") or die("Connection error");
-
+              if (!$conn) {
+            ?>
+            <div class="col-12">
+              <div class="alert alert-warning">Donor search is offline until the database is connected.</div>
+            </div>
+            <?php
+              } else {
               // Resolve selected blood id to group string
               $blood_group_name = "";
               $bg_query = mysqli_query($conn, "SELECT blood_group FROM blood WHERE blood_id = '{$bg}' LIMIT 1");
@@ -214,6 +230,7 @@
               </div>
             </div>
             <?php
+              }
               }
             ?>
           </div>

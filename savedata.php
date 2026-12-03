@@ -1,16 +1,37 @@
 <?php
-$name=$_POST['fullname'];
-$number=$_POST['mobileno'];
-$email=$_POST['emailid'];
-$age=$_POST['age'];
-$gender=$_POST['gender'];
-$blood_group=$_POST['blood'];
-$address=$_POST['address'];
-$conn=mysqli_connect("localhost","root","","blood_donation") or die("Connection error");
-$sql= "INSERT INTO donor_details(donor_name,donor_number,donor_mail,donor_age,donor_gender,donor_blood,donor_address) values('{$name}','{$number}','{$email}','{$age}','{$gender}','{$blood_group}','{$address}')";
-$result=mysqli_query($conn,$sql) or die("query unsuccessful.");
+require_once 'conn.php';
 
-header("Location: http://localhost/BDMS/home.php");
+if (!$conn) {
+    http_response_code(503);
+    die('The database is not connected yet, so donor registration is unavailable.');
+}
 
-mysqli_close($conn);
- ?>
+$name = trim($_POST['fullname'] ?? '');
+$number = trim($_POST['mobileno'] ?? '');
+$email = trim($_POST['emailid'] ?? '');
+$age = (int) ($_POST['age'] ?? 0);
+$gender = trim($_POST['gender'] ?? '');
+$blood_group = trim($_POST['blood'] ?? '');
+$address = trim($_POST['address'] ?? '');
+
+if (!$name || !$number || !$blood_group) {
+    http_response_code(400);
+    die('Please fill in the required donor details.');
+}
+
+$stmt = $conn->prepare(
+    "INSERT INTO donor_details
+        (donor_name, donor_number, donor_mail, donor_age, donor_gender, donor_blood, donor_address)
+     VALUES (?, ?, ?, ?, ?, ?, ?)"
+);
+$stmt->bind_param('sssisss', $name, $number, $email, $age, $gender, $blood_group, $address);
+
+if (!$stmt->execute()) {
+    http_response_code(500);
+    die('Could not save the donor. Please try again.');
+}
+
+$stmt->close();
+header('Location: home.php?registered=1');
+exit;
+?>

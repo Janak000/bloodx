@@ -338,8 +338,11 @@ include('head.php'); ?>
                 <div class="row">
                     <?php
                     include 'conn.php';
-                    $sql = "SELECT * FROM hospitals ORDER BY name ASC";
-                    $result = mysqli_query($conn, $sql);
+                    $result = false;
+                    if ($conn) {
+                        $sql = "SELECT * FROM hospitals ORDER BY name ASC";
+                        $result = mysqli_query($conn, $sql);
+                    }
                     if ($result && mysqli_num_rows($result) > 0) {
                         while ($row = mysqli_fetch_assoc($result)) {
                     ?>
@@ -555,9 +558,11 @@ document.getElementById('scheduleDonationBtn').addEventListener('click', functio
                 <option value="">Select Hospital</option>
                 <?php
                   include 'conn.php';
-                  $hres = mysqli_query($conn, "SELECT id, name FROM hospitals ORDER BY name ASC");
-                  while ($hrow = mysqli_fetch_assoc($hres)) {
-                    echo '<option value="'. $hrow['id'] .'">'. htmlspecialchars($hrow['name']) .'</option>';
+                  if ($conn) {
+                    $hres = mysqli_query($conn, "SELECT id, name FROM hospitals ORDER BY name ASC");
+                    while ($hrow = mysqli_fetch_assoc($hres)) {
+                      echo '<option value="'. $hrow['id'] .'">'. htmlspecialchars($hrow['name']) .'</option>';
+                    }
                   }
                 ?>
               </select>

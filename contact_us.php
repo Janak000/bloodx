@@ -1,12 +1,12 @@
 <?php
 session_start();
-if (!isset($_SESSION['user_id'])) {
-  header('Location: login.php');
-  exit;
-}
 
 include 'conn.php';
+$send_error = '';
 if(isset($_POST["send"])){
+  if (!$conn) {
+    $send_error = 'Messages cannot be sent until the database is connected. Please email us at legal@bloodx.org.np.';
+  } else {
   $name = mysqli_real_escape_string($conn, $_POST['fullname']);
   $email = mysqli_real_escape_string($conn, $_POST['email']);
   $subject = mysqli_real_escape_string($conn, $_POST['subject']);
@@ -16,6 +16,7 @@ if(isset($_POST["send"])){
   $result=mysqli_query($conn,$sql) or die("query unsuccessful.");
   header("Location: contact_us.php?sent=1");
   exit;
+  }
 }
 ?>
 <!DOCTYPE html>
@@ -59,6 +60,9 @@ include 'head.php'; ?>
           <div class="col-lg-7 mb-4">
             <div class="contact-form-card">
               <h3 class="form-title">Send Us a Message</h3>
+              <?php if ($send_error): ?>
+                <div class="alert alert-warning"><?php echo htmlspecialchars($send_error); ?></div>
+              <?php endif; ?>
               <form name="sentMessage" method="post">
                 <div class="form-group">
                   <label class="form-label">Your Name <span class="required">*</span></label>

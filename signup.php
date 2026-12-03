@@ -14,6 +14,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $message = '<div class="alert alert-danger">Invalid email address.</div>';
   } elseif ($password !== $confirm) {
     $message = '<div class="alert alert-danger">Passwords do not match.</div>';
+  } elseif (!$conn) {
+    $message = '<div class="alert alert-danger">Registration is unavailable until the database is connected.</div>';
   } else {
     $name = mysqli_real_escape_string($conn, $name);
     $email = mysqli_real_escape_string($conn, $email);

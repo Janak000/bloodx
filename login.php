@@ -7,6 +7,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $password = $_POST['password'] ?? '';
   if (!$input || !$password) {
     $message = '<div class="alert alert-danger">All fields are required.</div>';
+  } elseif (!$conn) {
+    $message = '<div class="alert alert-danger">Sign in is unavailable until the database is connected.</div>';
   } else {
     // 1. Try admin login (username, plain password)
     $admin_input = mysqli_real_escape_string($conn, $input);

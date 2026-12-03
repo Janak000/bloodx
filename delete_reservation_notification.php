@@ -1,7 +1,7 @@
 <?php
 session_start();
 require_once 'conn.php';
-if (!isset($_SESSION['user_id'])) { echo 'not_logged_in'; exit; }
+if (!isset($_SESSION['user_id']) || !$conn) { echo 'not_logged_in'; exit; }
 $user_id = $_SESSION['user_id'];
 $id = isset($_POST['id']) ? intval($_POST['id']) : 0;
 if ($id > 0) {

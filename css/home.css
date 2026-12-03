@@ -1,0 +1,362 @@
+/* BloodX shared styles */
+:root {
+  --bx-red: #dc3545;
+  --bx-red-dark: #b21f2d;
+  --bx-ink: #2b2b2b;
+  --bx-muted: #6c757d;
+  --bx-soft: #fff5f6;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--bx-ink);
+  background: #fafafa;
+  -webkit-font-smoothing: antialiased;
+}
+
+#page-container {
+  padding: 2.5rem 0 4rem;
+}
+
+/* ---------- Hero ---------- */
+.hero-section {
+  padding: 3.5rem 1rem 3rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, #fff 0%, var(--bx-soft) 55%, #ffe9ec 100%);
+  border-radius: 24px;
+  box-shadow: 0 18px 45px rgba(220, 53, 69, 0.08);
+}
+
+.hero-content {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 5vw, 3.9rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+}
+
+.hero-description {
+  font-size: 1.15rem;
+  color: var(--bx-muted);
+  max-width: 660px;
+  margin: 0 auto 1.9rem;
+  line-height: 1.7;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  justify-content: center;
+}
+
+.hero-btn {
+  border-radius: 50px;
+  padding: 0.8rem 2rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(220, 53, 69, 0.22);
+}
+
+/* ---------- Section headings ---------- */
+.section-title {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.85rem;
+  position: relative;
+  padding-bottom: 0.65rem;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 0.75rem auto 0;
+  border-radius: 4px;
+  background: var(--bx-red);
+}
+
+.section-description {
+  color: var(--bx-muted);
+  font-size: 1.03rem;
+  max-width: 700px;
+  margin: 0 auto 2.2rem;
+  line-height: 1.7;
+}
+
+/* ---------- Stats ---------- */
+.stats-section {
+  padding: 1rem 0 2.5rem;
+}
+
+.stat-card {
+  background: #fff;
+  border: 1px solid rgba(220, 53, 69, 0.1);
+  border-radius: 18px;
+  padding: 2rem 1rem;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(220, 53, 69, 0.12);
+}
+
+.stat-number {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--bx-red);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  color: var(--bx-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.82rem;
+}
+
+/* ---------- Mission ---------- */
+.mission-section {
+  padding: 2.5rem 1rem;
+}
+
+.mission-text {
+  max-width: 780px;
+  margin: 0 auto;
+  color: #555;
+  font-size: 1.08rem;
+  line-height: 1.85;
+}
+
+/* ---------- Feature cards ---------- */
+.features-section {
+  padding: 1rem 0 3rem;
+}
+
+.feature-card {
+  height: 100%;
+  background: #fff;
+  border-radius: 20px;
+  padding: 2rem 1.6rem;
+  text-align: center;
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 34px rgba(220, 53, 69, 0.1);
+}
+
+.feature-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.1rem;
+  border-radius: 50%;
+  background: var(--bx-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+
+.feature-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.feature-description {
+  color: var(--bx-muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ---------- Steps ---------- */
+.how-it-works-section {
+  padding: 2rem 0 3rem;
+}
+
+.step-card {
+  height: 100%;
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.8rem 1.4rem;
+  text-align: center;
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.035);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(220, 53, 69, 0.25);
+}
+
+.step-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 1rem;
+  border-radius: 16px;
+  background: var(--bx-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+}
+
+.step-title {
+  font-size: 1.06rem;
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+}
+
+.step-description {
+  color: var(--bx-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---------- Testimonials ---------- */
+.testimonials-section {
+  padding: 2rem 0 3rem;
+}
+
+.testimonial-card {
+  height: 100%;
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.9rem 1.6rem;
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.035);
+  display: flex;
+  flex-direction: column;
+}
+
+.quote-icon {
+  font-size: 1.4rem;
+  margin-bottom: 0.9rem;
+  opacity: 0.85;
+}
+
+.testimonial-text {
+  color: #555;
+  line-height: 1.75;
+  flex: 1;
+  margin-bottom: 1.4rem;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  border-top: 1px solid #f1f1f1;
+  padding-top: 1rem;
+}
+
+.author-avatar {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.author-name {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.author-role {
+  color: var(--bx-muted);
+  font-size: 0.84rem;
+}
+
+/* ---------- Hospitals ---------- */
+.hospitals-section {
+  padding: 2rem 0 3rem;
+}
+
+.hospital-card {
+  height: 100%;
+  background: #fff;
+  border-radius: 18px;
+  padding: 1.5rem;
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.035);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hospital-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(220, 53, 69, 0.1);
+}
+
+.hospital-content {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hospital-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border-radius: 14px;
+  background: var(--bx-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.hospital-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.reserve-btn {
+  margin-top: auto;
+  border-radius: 50px;
+  font-weight: 600;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 767.98px) {
+  #page-container {
+    padding-top: 1.5rem;
+  }
+
+  .hero-section {
+    padding: 2.2rem 1rem 2rem;
+    border-radius: 18px;
+  }
+
+  .stat-number {
+    font-size: 2.1rem;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+}

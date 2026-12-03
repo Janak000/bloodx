@@ -7,7 +7,9 @@ if (!isset($_SESSION['user_id'])) {
 }
 $message = '';
 $showSuccess = false;
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (!$conn) {
+  $message = 'Password changes are unavailable until the database is connected.';
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $old = $_POST['old_password'] ?? '';
   $new = $_POST['new_password'] ?? '';
   $confirm = $_POST['confirm_password'] ?? '';

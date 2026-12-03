@@ -127,6 +127,34 @@ Admin Dashboard:
 
 
 
+## Deployment (Vercel)
+
+The app runs on Vercel through the community PHP runtime (`vercel-php`). A single
+front controller (`api/index.php`) serves every page, which keeps the deployment
+inside Vercel Hobby's 12-function limit.
+
+1. Import the repo into Vercel (or run `npx vercel --prod`).
+2. Add a MySQL-compatible database and set these environment variables in
+   **Project → Settings → Environment Variables**:
+
+   | Variable | Example |
+   | --- | --- |
+   | `DB_HOST` | `gateway01.ap-southeast-1.prod.aws.tidbcloud.com` |
+   | `DB_PORT` | `4000` |
+   | `DB_NAME` | `bloodx` |
+   | `DB_USER` | `your-user` |
+   | `DB_PASSWORD` | `your-password` |
+
+   A single `MYSQL_URL` / `DATABASE_URL` also works.
+3. Import [`sql/blood_bank_database.sql`](sql/blood_bank_database.sql) into that database.
+4. Redeploy.
+
+Without database variables the site still runs in a read-only demo mode: all
+public pages load, while login, signup, donor search and form submissions show a
+"database not connected" message.
+
+---
+
 ## License
 
 This project is open-source and free to use for educational and non-commercial purposes.

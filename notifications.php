@@ -1,7 +1,7 @@
 <?php
 session_start();
 require_once 'conn.php';
-if (!isset($_SESSION['user_id'])) { echo '<span class="text-muted">Not logged in.</span>'; exit; }
+if (!isset($_SESSION['user_id']) || !$conn) { echo '<span class="text-muted">Not logged in.</span>'; exit; }
 $user_id = $_SESSION['user_id'];
 $sql = "SELECT r.*, h.name as hospital_name FROM reservation r JOIN hospitals h ON r.hospital_id = h.id WHERE r.user_id = $user_id ORDER BY r.reservation_date DESC, r.id DESC LIMIT 10";
 $res = mysqli_query($conn, $sql);

@@ -2,6 +2,11 @@
 require_once 'conn.php';
 header('Content-Type: application/json');
 
+if (!$conn) {
+  echo json_encode(['success' => false, 'message' => 'Database not configured.', 'donors' => []]);
+  exit;
+}
+
 // Ensure new donor columns exist (latitude, longitude, last_donation_date, availability_score)
 function ensureDonorColumns($conn) {
   // Check existing columns
